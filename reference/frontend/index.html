@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GWU Early Medical Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container glass-panel">
+        <header>
+            <div class="logo">
+                <h1>GWU Early Medical Selection</h1>
+                <p>Application Portal</p>
+            </div>
+            <nav>
+                <button id="nav-applicant" class="nav-btn active">Apply Now</button>
+                <button id="nav-admin" class="nav-btn">Admin Dashboard</button>
+            </nav>
+        </header>
+
+        <main id="view-applicant" class="view-section active">
+            <div class="form-instructions">
+                <h2>Student Application</h2>
+                <p>Please complete all required fields. Your essays are a critical component of the selection process. Ensure your responses are thoughtful and adhere to the word counts.</p>
+            </div>
+            
+            <form id="dynamic-applicant-form">
+                <div id="form-fields-container">
+                    <!-- Fields dynamically injected here by JS -->
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Submit Application</button>
+                </div>
+                <div id="submit-message"></div>
+            </form>
+        </main>
+
+        <main id="view-admin" class="view-section hidden">
+            <div class="admin-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage application questions and schema.</p>
+            </div>
+
+            <div class="questions-list glass-panel-inner" id="admin-questions-list">
+                <!-- Question items injected here -->
+            </div>
+
+            <div class="add-question-section">
+                <h3>Add New Question</h3>
+                <form id="add-question-form">
+                    <div class="form-group">
+                        <label for="new_q_text">Question Prompt</label>
+                        <input type="text" id="new_q_text" required placeholder="e.g. List your clinical experiences">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="new_q_type">Field Type</label>
+                            <select id="new_q_type">
+                                <option value="text">Short Text</option>
+                                <option value="textarea">Long Text (Essay)</option>
+                                <option value="dropdown">Dropdown</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="new_q_words">Word Count Limit (Optional)</label>
+                            <input type="number" id="new_q_words" placeholder="e.g. 250">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-secondary">Add Question To Form</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
